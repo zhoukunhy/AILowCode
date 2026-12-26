@@ -25,6 +25,8 @@ import { SchemaModule } from './modules/schema/schema.module'
 import { CustomComponentModule } from './modules/custom-component/custom-component.module'
 import { MCPModule } from './mcp/mcp.module'
 import { DashboardModule } from './modules/dashboard/dashboard.module'
+import { ScreenModule } from './modules/screen/screen.module'
+import { ScreenGatewayModule } from './modules/screen-gateway/screen-gateway.module'
 import { JwtAuthGuard } from './modules/auth/guards/jwt-auth.guard'
 import { PermissionsGuard } from './modules/auth/guards/permissions.guard'
 
@@ -75,6 +77,8 @@ import { PermissionsGuard } from './modules/auth/guards/permissions.guard'
     CustomComponentModule,
     MCPModule,
     DashboardModule,
+    ScreenModule,
+    ScreenGatewayModule,
   ],
   providers: [
     {

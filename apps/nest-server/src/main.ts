@@ -4,6 +4,7 @@ import { AppModule } from './app.module'
 import { HttpExceptionFilter } from './common/filters/http-exception.filter'
 import { TransformInterceptor } from './common/interceptors/transform.interceptor'
 import { setupSwagger } from './common/swagger/swagger.config'
+import { ScreenGatewayService } from './modules/screen-gateway/screen-gateway.service'
 
 /**
  * 应用启动函数
@@ -47,7 +48,12 @@ async function bootstrap() {
 
   const port = process.env.PORT || 3000
   await app.listen(port)
+
+  // 挂载大屏数据网关 WebSocket（/ws/screen-gateway，JWT 鉴权）
+  app.get(ScreenGatewayService).attach(app.getHttpServer())
+
   console.log(`应用已启动: http://localhost:${port}`)
   console.log(`API 文档: http://localhost:${port}/api/docs`)
+  console.log(`数据网关 WebSocket: ws://localhost:${port}/ws/screen-gateway`)
 }
 bootstrap()
